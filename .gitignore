@@ -1,0 +1,15 @@
+# Binaries
+spam-tx-eth
+
+# Configuration (contains secrets)
+config.toml
+
+# OS specific
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Go
+vendor/
