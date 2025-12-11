@@ -26,6 +26,7 @@ type SpamConfig struct {
 	Duration      int
 	Amount        *big.Int
 	PayloadSizeKB int
+	GasMultiplier float64
 }
 
 type Report struct {
@@ -201,6 +202,13 @@ func (m *Manager) StartSpam(ctx context.Context) (*Report, error) {
 				if err != nil {
 					// Fallback or retry
 					gasPrice = big.NewInt(1000000000) // 1 gwei
+				}
+
+				// Apply multiplier
+				if m.spamConf.GasMultiplier > 1.0 {
+					gasPriceFloat := new(big.Float).SetInt(gasPrice)
+					gasPriceFloat.Mul(gasPriceFloat, big.NewFloat(m.spamConf.GasMultiplier))
+					gasPriceFloat.Int(gasPrice)
 				}
 
 				// Create payload

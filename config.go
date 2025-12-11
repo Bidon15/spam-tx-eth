@@ -15,10 +15,11 @@ type NetworkConfig struct {
 }
 
 type SpamConfig struct {
-	TPS           int    `toml:"tps"`
-	Duration      int    `toml:"duration_seconds"` // in seconds
-	Amount        string `toml:"amount_eth"`       // Amount to spam per tx
-	PayloadSizeKB int    `toml:"payload_size_kb"`  // Size of data payload in KB
+	TPS           int     `toml:"tps"`
+	Duration      int     `toml:"duration_seconds"`     // in seconds
+	Amount        string  `toml:"amount_eth"`           // Amount to spam per tx
+	PayloadSizeKB int     `toml:"payload_size_kb"`      // Size of data payload in KB
+	GasMultiplier float64 `toml:"gas_price_multiplier"` // Multiplier for gas price (e.g. 1.5 for 50% more)
 }
 
 type AccountConfig struct {

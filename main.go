@@ -36,6 +36,7 @@ func main() {
 		Duration:      cfg.Spam.Duration,
 		Amount:        amount,
 		PayloadSizeKB: cfg.Spam.PayloadSizeKB,
+		GasMultiplier: cfg.Spam.GasMultiplier,
 	}
 
 	mgr, err := manager.NewManager(cfg.Network.RPCURL, cfg.Accounts.MasterKey, cfg.Accounts.Count, spamConf)
